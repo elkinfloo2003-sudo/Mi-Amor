@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Milena ❤️</title>
+<style>
+body {
+  margin:0;
+  padding:0;
+  font-family:'Arial',sans-serif;
+  background: radial-gradient(#000,#1a1a1a);
+  color:#fff;
+  overflow:hidden;
+  cursor:none;
+}
+
+h1 {
+  text-align:center;
+  font-size:3em;
+  margin:30px 0;
+  color:#ff69b4;
+  text-shadow:2px 2px 10px #000;
+}
+
+.buttons {
+  text-align:center;
+  margin-bottom:30px;
+}
+
+.buttons button {
+  padding:15px 30px;
+  margin:10px;
+  font-size:1.3em;
+  border:none;
+  border-radius:12px;
+  background:linear-gradient(145deg,#ff1493,#ff69b4);
+  color:#fff;
+  cursor:pointer;
+  box-shadow:0 5px 15px rgba(0,0,0,0.3);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.buttons button:hover {
+  transform:translateY(-5px) scale(1.1);
+  box-shadow:0 10px 25px rgba(255,20,147,0.6);
+}
+
+.section {
+  display:none;
+  opacity:0;
+  transition: opacity 1s ease-in-out;
+  margin-bottom:50px;
+  text-align:center;
+}
+
+.section.active {
+  display:block;
+  opacity:1;
+}
+
+.typing {
+  font-size:1.6em;
+  margin:20px auto;
+  width:80%;
+  line-height:1.6;
+  text-shadow:2px 2px 5px #000;
+  white-space:pre-wrap;
+  word-wrap:break-word;
+  position:relative;
+}
+
+.carousel {
+  display:flex;
+  justify-content:center;
+  gap:20px;
+  overflow-x:auto;
+  scroll-behavior:smooth;
+  padding:20px;
+}
+
+.carousel img {
+  width:250px;
+  height:250px;
+  object-fit:cover;
+  border-radius:15px;
+  border:3px solid #ff69b4;
+  box-shadow:0 0 25px rgba(255,105,180,0.7);
+  transition:transform 0.6s, box-shadow 0.6s;
+  cursor:pointer;
+  flex-shrink:0;
+}
+
+.carousel img:hover {
+  transform:scale(1.2) rotate(5deg);
+  box-shadow:0 0 50px rgba(255,105,180,0.9);
+}
+
+canvas {
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  z-index:-2;
+}
+
+.heartParticle {
+  position:absolute;
+  font-size:15px;
+  pointer-events:none;
+  user-select:none;
+  color:#ff1493;
+  transition: transform 0.5s, opacity 0.5s;
+}
+
+/* Botón inicial */
+#startScreen {
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:#000;
+  color:#fff;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  z-index:10;
+}
+
+#startScreen h1 {
+  font-size:3em;
+  margin-bottom:20px;
+}
+
+#startScreen button {
+  font-size:1.5em;
+  padding:15px 40px;
+  border:none;
+  border-radius:12px;
+  background:linear-gradient(145deg,#ff1493,#ff69b4);
+  color:#fff;
+  cursor:pointer;
+  box-shadow:0 5px 15px rgba(255,20,147,0.5);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+#startScreen button:hover {
+  transform:scale(1.1);
+  box-shadow:0 10px 25px rgba(255,20,147,0.7);
+}
+</style>
+</head>
+<body>
+
+<!-- Pantalla inicial -->
+<div id="startScreen">
+  <h1>Haz clic para comenzar 💖</h1>
+  <button onclick="startMagic()">Comenzar</button>
+</div>
+
+<h1>Para mi amor, Milena ❤️</h1>
+
+<div class="buttons">
+  <button onclick="showSection('love')">Mensaje de Amor</button>
+  <button onclick="showSection('photos')">Nuestras Fotos</button>
+  <button onclick="showSection('roses')">Rosas y Corazones</button>
+  <button onclick="showSection('secret')">Recuerdo Especial</button>
+</div>
+
+<div id="love" class="section"><div class="typing" id="typingLove"></div></div>
+<div id="photos" class="section">
+  <div class="carousel">
+    <img src="yo.webp" alt="Mi foto">
+    <img src="Amor.jpg" alt="Foto de Milena">
+    <img src="juntos_1.jpg" alt="Foto juntos">
+    <img src="juntos_2.webp" alt="Foto juntos">
+  </div>
+</div>
+<div id="roses" class="section"><div class="typing" id="typingRoses"></div></div>
+<div id="secret" class="section"><div class="typing" id="typingSecret"></div></div>
+
+<audio id="audio" loop>
+  <source src="MILO J - M.A.I.mp3" type="audio/mp3">
+  Tu navegador no soporta el audio.
+</audio>
+
+<canvas id="stars"></canvas>
+
+<script>
+/* ===== Función para iniciar todo al presionar botón ===== */
+const audio = document.getElementById('audio');
+function startMagic(){
+  document.getElementById('startScreen').style.display='none';
+  audio.play(); // Música
+  showSection('love'); // Primera sección
+}
+
+/* ===== Mostrar secciones y ejecutar efectos dinámicos ===== */
+function showSection(id){
+  document.querySelectorAll('.section').forEach(sec=>sec.classList.remove('active'));
+  const sec = document.getElementById(id);
+  sec.classList.add('active');
+
+  if(id==='love') typeTextMagic('typingLove','Mi querida Milena,\nCada día contigo es un sueño hecho realidad. Eres mi alegría y mi inspiración, eres ea persona que me hizo ser mejor, nunca me juzgaste por mi pasado y siemrpre me apoyas y estas a mi lado por eso quiero que sepas que te amo mucho y que a pesar de los problemas y dificultades yo siempre voy a estar hay para estar a tu lado y acerte la mujer mas feliz del mundo . Te amo más de lo que las palabras pueden expresar y aunque te lo diga muy pocsas veces quiero que sepas que TE AMO y siempre TE AMARE🥰🥹❤️.');
+  if(id==='roses') typeTextMagic('typingRoses','🌹 Aquí tienes un jardín de rosas y corazones, igual de hermosos que nuestro amor 🌹');
+  if(id==='secret') typeTextMagic('typingSecret','Este es nuestro pequeño secreto 💌: Cada momento contigo es un recuerdo que guardo en mi corazón para siempre, cada dia a tu lado es una experienza nueva y hace que te ame mas cada dia q te veo xq tu eres esa una mujer especiial en mi vida por es te amo MI REINA❤️.');
+}
+
+/* ===== Fondo de estrellas ===== */
+const canvas=document.getElementById('stars');
+const ctx=canvas.getContext('2d');
+let stars=[];
+let mouse={x:-100,y:-100};
+function resizeCanvas(){canvas.width=window.innerWidth; canvas.height=window.innerHeight;}
+window.addEventListener('resize',resizeCanvas);
+resizeCanvas();
+function initStars(num=200){
+  stars=[];
+  for(let i=0;i<num;i++){
+    stars.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:Math.random()*1.5+0.5,dx:(Math.random()-0.5)*0.2,dy:(Math.random()-0.5)*0.2,opacity:Math.random()});
+  }
+}
+initStars();
+function drawStars(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  stars.forEach(s=>{
+    ctx.beginPath();
+    ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+    ctx.fillStyle=`rgba(255,255,255,${s.opacity})`;
+    ctx.fill();
+    s.x+=s.dx; s.y+=s.dy;
+    if(s.x<0)s.x=canvas.width;
+    if(s.x>canvas.width)s.x=0;
+    if(s.y<0)s.y=canvas.height;
+    if(s.y>canvas.height)s.y=0;
+  });
+  for(let i=0;i<10;i++){
+    ctx.beginPath();
+    ctx.arc(mouse.x+Math.random()*10-5, mouse.y+Math.random()*10-5, Math.random()*3+1,0,Math.PI*2);
+    ctx.fillStyle=`rgba(255,105,180,${Math.random()})`;
+    ctx.fill();
+  }
+  requestAnimationFrame(drawStars);
+}
+drawStars();
+document.addEventListener('mousemove',e=>{mouse.x=e.clientX; mouse.y=e.clientY});
+
+/* ===== Mensajes con partículas ===== */
+const emojis=['❤️','🌹','💖','💘','💕'];
+function typeTextMagic(elementId,text,speed=50){
+  let i=0;
+  const el=document.getElementById(elementId);
+  el.innerHTML='';
+  function type(){
+    if(i<text.length){
+      const span=document.createElement('span');
+      span.innerText=text.charAt(i);
+      el.appendChild(span);
+      createHeartParticle(span);
+      i++;
+      setTimeout(type,speed);
+    }
+  }
+  type();
+}
+function createHeartParticle(span){
+  const floatEl=document.createElement('div');
+  floatEl.className='heartParticle';
+  const rect=span.getBoundingClientRect();
+  floatEl.style.left=(rect.left + Math.random()*20)+'px';
+  floatEl.style.top=(rect.top + Math.random()*20)+'px';
+  floatEl.style.fontSize=(Math.random()*20+10)+'px';
+  floatEl.innerText=emojis[Math.floor(Math.random()*emojis.length)];
+  document.body.appendChild(floatEl);
+  setTimeout(()=>floatEl.remove(),2000);
+}
+
+/* ===== Corazones interactivos ===== */
+let heartPoints=[];
+let heartContainer=[];
+function createHeartShape(){
+  const centerX=window.innerWidth/2;
+  const centerY=window.innerHeight/2;
+  for(let t=0;t<2*Math.PI;t+=0.1){
+    const x=16*Math.pow(Math.sin(t),3);
+    const y=13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t);
+    heartPoints.push({x:centerX+x*20,y:centerY-y*20});
+  }
+  heartPoints.forEach(p=>{
+    const div=document.createElement('div');
+    div.className='heartParticle';
+    div.style.left=p.x+'px';
+    div.style.top=p.y+'px';
+    div.style.fontSize='15px';
+    div.innerText='❤️';
+    document.body.appendChild(div);
+    heartContainer.push({el:div,x:p.x,y:p.y});
+  });
+}
+createHeartShape();
+document.addEventListener('mousemove',e=>{
+  heartContainer.forEach(h=>{
+    const dx=e.clientX-h.x;
+    const dy=e.clientY-h.y;
+    const dist=Math.sqrt(dx*dx+dy*dy);
+    if(dist<100){
+      h.el.style.opacity=0.3;
+      h.el.style.transform=`translate(${dx/10}px,${dy/10}px) scale(1.2)`;
+    }else{
+      h.el.style.opacity=1;
+      h.el.style.transform=`translate(0,0) scale(1)`;
+    }
+  });
+});
+
+/* ===== Efecto corazón gigante al clic ===== */
+document.addEventListener('click', ()=>{
+  heartContainer.forEach((h,i)=>{
+    const p = heartPoints[i % heartPoints.length];
+    h.el.style.transition = 'all 1s ease-out';
+    h.el.style.left = p.x+'px';
+    h.el.style.top = p.y+'px';
+    h.el.style.opacity = 1;
+    h.el.style.transform = 'translate(0,0) scale(1.5)';
+  });
+});
+
+/* ===== Carrusel automático ===== */
+const carousel = document.querySelector('.carousel');
+let scrollAmount = 0;
+setInterval(() => {
+    const scrollWidth = carousel.scrollWidth;
+    const clientWidth = carousel.clientWidth;
+    if(scrollAmount + clientWidth >= scrollWidth) scrollAmount = 0;
+    else scrollAmount += clientWidth;
+    carousel.scrollTo({ left: scrollAmount, behavior:'smooth' });
+}, 3000);
+
+/* ===== Partículas al pasar sobre imágenes ===== */
+document.querySelectorAll('.carousel img').forEach(img=>{
+  img.addEventListener('mouseenter', e=>{
+    for(let i=0;i<5;i++){
+      const heart = document.createElement('div');
+      heart.className='heartParticle';
+      const rect = img.getBoundingClientRect();
+      heart.style.left = rect.left + Math.random()*rect.width + 'px';
+      heart.style.top = rect.top + Math.random()*rect.height + 'px';
+      heart.style.fontSize = (Math.random()*20+10)+'px';
+      heart.innerText = ['❤️','💖','💕','🌹'][Math.floor(Math.random()*4)];
+      document.body.appendChild(heart);
+      setTimeout(()=>heart.remove(),2000);
+    }
+  });
+});
+</script>
+
+</body>
+</html>
